@@ -1,0 +1,16 @@
+{
+  "name": "inventory-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "database.hostname": "marketstar_postgres",
+    "database.port": "5432",
+    "database.user": "retail_user",
+    "database.password": "retail_pass",
+    "database.dbname": "retail_oltp",
+    "topic.prefix": "dbserver1",
+    "table.include.list": "public.raw_customers",
+    "plugin.name": "pgoutput",
+    "database.history.kafka.bootstrap.servers": "marketstar_kafka:9092",
+    "database.history.kafka.topic": "schema-changes.inventory"
+  }
+}
